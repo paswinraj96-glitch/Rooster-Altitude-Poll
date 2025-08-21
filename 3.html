@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <title>Altitude Poll</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('https://images-prd.deshabhimani.com/RahulMamkootathil-1755752862576-7e843103-2b85-467e-8b61-4bc1d8cffade.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      text-align: center;
+      color: white;
+      padding: 50px;
+      position: relative;
+    }
+
+    h1 {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 1.8em;
+    }
+
+    .poll-options {
+      margin-top: 30px;
+    }
+
+    button.option {
+      display: block;
+      margin: 15px auto;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #ffc107;
+      color: #000;
+      transition: background-color 0.3s;
+    }
+
+    button.option:hover {
+      background-color: #ff9800;
+    }
+
+    .smileys {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+
+    #result {
+      font-size: 1.5em;
+      margin-top: 30px;
+    }
+
+    .applause {
+      display: none;
+      font-size: 3em;
+      animation: pop 0.5s ease-in-out forwards;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>എയറിൽ ആയ രാഹുൽ മാൻകൂട്ടത്തിന്റെ ആൾട്ടിട്യൂഡ് പറയാമോ ?</h1>
+
+  <div class="poll-options">
+    <button class="option" onclick="checkAnswer(25)">25 മീറ്റർ</button>
+    <button class="option" onclick="checkAnswer(100)">100 മീറ്റർ</button>
+    <button class="option" onclick="checkAnswer(250)">250 മീറ്റർ</button>
+    <button class="option" onclick="checkAnswer(500)">500 മീറ്റർ</button>
+  </div>
+
+  <div class="smileys">😂😂😂🐓😂😂😂</div>
+
+  <div id="result"></div>
+  <div id="applause" class="applause">👏👏👏👏👏</div>
+
+  <script>
+    function checkAnswer(selected) {
+      const resultDiv = document.getElementById('result');
+      const applause = document.getElementById('applause');
+
+      if (selected === 500) {
+        resultDiv.innerHTML = 'ശരിയാണ്! 👏';
+        applause.style.display = 'block';
+      } else {
+        resultDiv.innerHTML = 'തെറ്റായ ഉത്തരമാണ് 😅 വീണ്ടും ശ്രമിക്കൂ!';
+        applause.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
